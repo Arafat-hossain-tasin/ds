@@ -14,7 +14,13 @@ struct node{
      }
      printf("NULL\n");
     }
-
+    // insert at beginning
+    struct node*addAtFirst(struct node*ptr,int x){
+        struct node*ptr=(struct node*)malloc(sizeof(struct node));
+        ptr->next=head;
+        ptr->data=x;
+return ptr;
+    }
 int main(){
     struct node*head;
     struct node*second;
@@ -34,7 +40,10 @@ int main(){
     third->next=fourth;
     fourth->data=4;
     fourth->next=NULL;
-
+//before add first element
+  LinkedListTraversal(head);
+  // add first element
+  head=addAtFirst(head,0);
   LinkedListTraversal(head);
     return 0;
 }
